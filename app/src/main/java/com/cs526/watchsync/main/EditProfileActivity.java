@@ -81,6 +81,8 @@ public class EditProfileActivity extends BaseActivity {
                 .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
                 .build()));
         btnRemovePhoto.setOnClickListener(v -> setPhoto(null));
+        // Tapping a colour means "use this colour, not the photo"
+        picker.setOnColorTapped(() -> { if (photo != null) setPhoto(null); });
         findViewById(R.id.tvAvatar).setOnClickListener(v -> btnPhoto.performClick());
 
         photo = Avatars.mine(this);
