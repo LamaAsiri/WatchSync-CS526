@@ -1,5 +1,7 @@
 package com.cs526.watchsync.util;
 
+import java.util.Locale;
+
 import com.cs526.watchsync.R;
 
 /**
@@ -27,7 +29,8 @@ public final class EpisodeMath {
         int[] c = counts(seasonCounts);
         int left = episode;
         for (int i = 0; i < c.length; i++) {
-            if (left <= c[i]) return Lang.s(R.string.ep_label, i + 1, left);
+            // Always Western digits ("S1 E14"), also in Arabic, so the label doesn't mix "S" with "١٤"
+            if (left <= c[i]) return String.format(Locale.US, Lang.s(R.string.ep_label), i + 1, left);
             left -= c[i];
         }
         return Lang.s(R.string.episode_n, episode);
